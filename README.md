@@ -14,16 +14,28 @@ curl -fsSL https://raw.githubusercontent.com/picturamai22-max/ineffable-studio/m
 It installs what is missing (Claude Code, Node.js, ffmpeg), then the app, and opens it. No Mac password needed.
 Run the same command again any time to update or repair.
 
-Windows: coming soon.
+## Install on Windows
+
+Open **PowerShell** (press the Windows key, type `PowerShell`, press Enter) and paste:
+
+```powershell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/picturamai22-max/ineffable-studio/main/install.ps1 | iex"
+```
+
+It installs what is missing (Claude Code, Git for Windows, Node.js, ffmpeg, Python), then the app, and opens it.
+No administrator rights needed: everything goes in your own user folder. Run the same command again any time to update or repair.
+To remove the app: Settings > Apps > Ineffable Studio > Uninstall (your videos stay).
+
+If **Smart App Control** is on (Windows 11), the installer stops before installing anything: the app is not signed yet, and Smart App Control blocks apps that are not signed.
 
 ## What you need
 
-- macOS 12 or newer, Apple chip or Intel
-- A Claude plan (Pro or Max), signed in to Claude Code once: type `claude` in Terminal and follow the link
+- macOS 12 or newer (Apple chip or Intel), or Windows 10 (1809 or newer) or Windows 11, 64-bit
+- A Claude plan (Pro or Max), signed in to Claude Code once: type `claude` in Terminal or PowerShell and follow the link
 
 ## Your files
 
-Your videos are saved in `~/Ineffable Studio/Videos`. Claude Code runs on your computer, with your own Claude login.
+Your videos are saved in `Ineffable Studio/Videos`, in your user folder. Claude Code runs on your computer, with your own Claude login.
 The app asks you first before Claude uses the internet, installs a tool, opens a folder outside the Studio, or starts anything paid.
 
 ## About this repository
