@@ -275,8 +275,18 @@ if ($Left.Count -gt 0) {
 }
 } catch {
   $msg = "$($_.Exception.Message)" -replace '^STOP: ', ''
+  $Stopped = $msg
   Write-Host ''; Write-Host 'Install stopped: ' -ForegroundColor Red -NoNewline; Write-Host $msg
 } finally {
   Remove-Item -LiteralPath $Tmp -Recurse -Force -ErrorAction SilentlyContinue
+  # an update started from the app: tell the app how it went, and never leave the member without it (a stopped update reopens the old one)
+  if ($env:STUDIO_FROM_APP) {
+    try {
+      $e = Join-Path $HOME 'Ineffable Studio\.engine'; New-Item -ItemType Directory -Force -Path $e | Out-Null
+      $st = [ordered]@{ ok = (-not $Stopped); version = "$ver"; why = "$Stopped"; at = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() }
+      [IO.File]::WriteAllText((Join-Path $e 'update.json'), ($st | ConvertTo-Json -Compress))
+    } catch {}
+    if ($Stopped -and -not $env:STUDIO_NO_OPEN -and (Test-Path -LiteralPath $Exe)) { Start-Process -FilePath $Exe -WorkingDirectory $AppDir }
+  }
 }
 }
