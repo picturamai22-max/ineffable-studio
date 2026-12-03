@@ -265,7 +265,7 @@ Remove-Item -LiteralPath $d -Recurse -Force -ErrorAction SilentlyContinue
 Step 'Done'
 Note "Your videos will be in $HOME\Ineffable Studio\Videos."
 if (-not $env:STUDIO_NO_OPEN -and (Test-Path -LiteralPath $Exe)) { Start-Process -FilePath $Exe -WorkingDirectory $AppDir; Ok "Opening $Name" }
-if ($NewClaude) { Note 'Claude Code is new on this PC: sign in once. Type  claude  here and press Enter, then follow the link.' }
+if ($NewClaude) { Note 'Claude Code is new on this PC: in the app, press Sign in to Claude (one click, then Authorize in your browser).' }
 if ($Left.Count -gt 0) {
   Write-Host ''; Write-Host "Installed, with $($Left.Count) thing(s) left to do:" -ForegroundColor Yellow
   foreach ($t in $Left) { Write-Host "  - $t" }
