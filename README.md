@@ -23,7 +23,7 @@ powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/pic
 ```
 
 It installs what is missing (Claude Code, Git for Windows, Node.js, ffmpeg, Python), then the app, and opens it.
-No administrator rights needed: everything goes in your own user folder. Run the same command again any time to update or repair.
+No administrator rights needed: everything goes in your own user folder. Run the same command again any time to update or repair. From version 0.3.0, an **Update** button appears in the app when a new version is out.
 To remove the app: Settings > Apps > Ineffable Studio > Uninstall (your videos stay).
 
 If **Smart App Control** is on (Windows 11), the installer stops before installing anything: the app is not signed yet, and Smart App Control blocks apps that are not signed.
@@ -31,7 +31,7 @@ If **Smart App Control** is on (Windows 11), the installer stops before installi
 ## What you need
 
 - macOS 12 or newer (Apple chip or Intel), or Windows 10 (1809 or newer) or Windows 11, 64-bit
-- A Claude plan (Pro or Max), signed in to Claude Code once: type `claude` in Terminal or PowerShell and follow the link
+- A Claude plan (Pro or Max). To connect it, press **Sign in to Claude** in the app, then **Authorize** in your browser. Nothing opens? Press **Sign in from a window** under that button.
 
 ## Your files
 
