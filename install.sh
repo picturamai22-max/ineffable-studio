@@ -21,7 +21,7 @@ ok()   { printf '    %s[ok]%s %s\n' "$g" "$o" "$1"; }
 note() { printf '    %s%s%s\n' "$d" "$1" "$o"; }
 LEFT=""; NLEFT=0; NEWCLAUDE=""
 todo() { LEFT="$LEFT  - $1"$'\n'; NLEFT=$((NLEFT + 1)); printf '    %s[!]%s %s\n' "$y" "$o" "$1"; }
-die()  { printf '\n%sInstall stopped:%s %s\n' "$r" "$o" "$1" >&2; exit 1; }
+die()  { STOPPED="$1"; printf '\n%sInstall stopped:%s %s\n' "$r" "$o" "$1" >&2; exit 1; }
 have() { command -v "$1" >/dev/null 2>&1; }
 dl() { # a big file: resumes after a cut, then tries once more over HTTP/1.1
   curl -fL --progress-bar --retry 4 --retry-delay 3 --retry-all-errors -C - -o "$1" "$2" && return 0
@@ -43,7 +43,21 @@ MAJOR=$(sw_vers -productVersion | cut -d. -f1)
 case "$(uname -m)" in arm64) CHIP=arm64; note "Apple chip, macOS $(sw_vers -productVersion)" ;; x86_64) CHIP=x64; note "Intel chip, macOS $(sw_vers -productVersion)" ;; *) die "unknown processor: $(uname -m)" ;; esac
 mkdir -p "$LOCAL/bin"
 export PATH="$LOCAL/bin:$LOCAL/node/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+TMP=$(mktemp -d)
+# an update started from the app: tell the app how it went, and never leave the member without it (a stopped update reopens the old one)
+fin() {
+  rc=$?; rm -rf "$TMP"
+  [ -n "${STUDIO_FROM_APP:-}" ] || return 0
+  E="$HOME/Ineffable Studio/.engine"; mkdir -p "$E" 2>/dev/null || true
+  why=$(printf '%s' "${STOPPED:-}" | tr -d '"\\' | tr '\n' ' ')
+  # done = the new app is in place (exit 3 only means optional tools are left to install)
+  ok=false; [ -n "${DONE_APP:-}" ] && ok=true
+  printf '{"ok":%s,"version":"%s","why":"%s","at":%s}\n' "$ok" "${VER:-}" "$why" "$(date +%s)" > "$E/update.json" 2>/dev/null || true
+  A="${APP:-$APPS/$NAME.app}"; [ -d "$A" ] || A="$HOME/Applications/$NAME.app"
+  if [ "$ok" = false ] && [ -z "${STUDIO_NO_OPEN:-}" ] && [ -d "$A" ]; then open "$A" || true; fi
+  if [ "$ok" = true ] && [ -n "${STUDIO_NO_OPEN:-}" ]; then osascript -e "display notification \"Version ${VER:-} is ready. Open it when you want.\" with title \"$NAME updated\"" >/dev/null 2>&1 || true; fi
+}
+trap fin EXIT
 
 # ---- Claude Code: the member's own, signed in with their own Claude plan ----
 step "Claude Code"
@@ -133,6 +147,7 @@ else
   ok "$NAME $VER installed in $APPS${CUR:+ (was $CUR)}"
 fi
 
+DONE_APP=1
 step "Done"
 note "Your videos will be in ~/Ineffable Studio/Videos."
 if [ -z "${STUDIO_NO_OPEN:-}" ] && [ -d "$APP" ]; then open "$APP"; ok "Opening $NAME"; fi
