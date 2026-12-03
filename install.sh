@@ -136,7 +136,7 @@ fi
 step "Done"
 note "Your videos will be in ~/Ineffable Studio/Videos."
 if [ -z "${STUDIO_NO_OPEN:-}" ] && [ -d "$APP" ]; then open "$APP"; ok "Opening $NAME"; fi
-[ -z "${NEWCLAUDE:-}" ] || note "Claude Code is new on this Mac: sign in once. Type  claude  in Terminal, then follow the link."
+[ -z "${NEWCLAUDE:-}" ] || note "Claude Code is new on this Mac: in the app, press Sign in to Claude (one click, then Authorize in your browser)."
 if [ "$NLEFT" -gt 0 ]; then
   printf '\n%sInstalled, with %s thing(s) left to do:%s\n%s' "$y" "$NLEFT" "$o" "$LEFT"
   printf 'Run the same command again any time to update or repair.\n'; exit 3
